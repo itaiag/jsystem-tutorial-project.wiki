@@ -3,10 +3,12 @@ This tutorial is intended for people that wants to learn how to use the JSystem 
 
 Each branch in the repository is a solution for one of the above exercises:
 
-## Creating new project
+## JSystem Test Layer
+
+### Creating new project
 Creating infrastructure and test projects using the JSystem Maven archetype catalog.
 
-## First building block with simple parameters
+### First building block with simple parameters
 **Description:** Learn how to create a simple JSystem building block with parameters
 **Exercise:**
 * Create a new class with name _LocalFileSystemOperations_ that inherits from _SystemTestCase4_
@@ -17,15 +19,17 @@ Creating infrastructure and test projects using the JSystem Maven archetype cata
 `File.createTempFile(prefix, suffix)`
 * Test it!
 
-## @TestProperties and @ParameterProperties annotations
+### @TestProperties and @ParameterProperties annotations
 **Description:**: Learn how to use the _TestProperties _and _ParameterProperties _annotations and how to add description.
 **Exercise:**
 * Add @TestProperties annotation to your building block, specify _name_ and _paramsInclude_ fields to the annotation
 
-## More parameters
+### More parameters
 **Description:**: Learn how to use parameters from type boolean, File, Date, closed lists, open lists, parameter providers
 
-## The HTML Reporter
+### The HTML Reporter
+**Description:**: Learn how to use the different features of the JSystem HTML reporter. step, report status, levels and adding files to the report
 
+## JSystem Infrastructure Layer
 
 
