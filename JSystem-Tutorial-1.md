@@ -27,6 +27,9 @@ Creating infrastructure and test projects using the JSystem Maven archetype cata
 ### More parameters
 **Description:** Learn how to use parameters from type boolean, File, Date, closed lists, open lists, parameter providers
 
+### HandleUiEvent and Validate
+
+
 ### The HTML Reporter
 **Description:** Learn how to use the different features of the JSystem HTML reporter. step, report status, levels and adding files to the report
 
@@ -36,7 +39,25 @@ Creating infrastructure and test projects using the JSystem Maven archetype cata
 
 * Create a class in the infrastructure project with name _LocalFileSystem_. The class should inherit from _SystemObjectImpl_ class in order for it to be a system object
 * Copy all the building blocks from the _LocalFileSystemOperations_ class to the newly created system object.
-* Change all the test methods (building blocks), to be a simple java methods. 
+* Change all the test methods (building blocks), to be a simple java methods.
+For example, if You have a method that looks like that:
+```java
+	@Test
+	@TestProperties(name = "Local - Copy file '${sourceFile}' to '${destinationFile}'", paramsInclude = { "sourceFile",
+			"destinationFile", "copyOption" })
+	public void copyFile() throws IOException {
+		report.step("About to copy file");
+		Files.copy(Paths.get(sourceFile.getAbsolutePath()), Paths.get(destinationFile.getAbsolutePath()), copyOption);
+	}
+```
+In the system object you would change it to be:
+```java
+	public void copyFile(File sourceFile, File destinationFile, CopyOption copyOption) throws IOException {
+		report.step("About to copy file");
+		Files.copy(Paths.get(sourceFile.getAbsolutePath()), Paths.get(destinationFile.getAbsolutePath()), copyOption);
+	}
+```
+
 * We want the repository folder to be configured from JSystem configuration file (SUT file). In the system object, create a field from type _String_ and name _repositoryFolder_. Add getter and setter methods to the field.
 
 ```java
