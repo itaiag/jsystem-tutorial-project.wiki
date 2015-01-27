@@ -20,16 +20,21 @@ Creating infrastructure and test projects using the JSystem Maven archetype cata
 * Test it!
 
 ### @TestProperties and @ParameterProperties annotations
-**Description:**: Learn how to use the _TestProperties _and _ParameterProperties _annotations and how to add description.
+**Description:** Learn how to use the _TestProperties _and _ParameterProperties _annotations and how to add description.
 **Exercise:**
 * Add @TestProperties annotation to your building block, specify _name_ and _paramsInclude_ fields to the annotation
 
 ### More parameters
-**Description:**: Learn how to use parameters from type boolean, File, Date, closed lists, open lists, parameter providers
+**Description:** Learn how to use parameters from type boolean, File, Date, closed lists, open lists, parameter providers
 
 ### The HTML Reporter
-**Description:**: Learn how to use the different features of the JSystem HTML reporter. step, report status, levels and adding files to the report
+**Description:** Learn how to use the different features of the JSystem HTML reporter. step, report status, levels and adding files to the report
 
 ## JSystem Infrastructure Layer
+### How to create system object
+**Description:** Create _LocalFileSystem_ system object in the infrastructure project, copy the existing _LocalFileSystemOperations_
 
-
+* Create a class in the infrastructure project with name _LocalFileSystem_. The class should inherit from _SystemObjectImpl_ class in order for it to be a system object
+* Copy all the building blocks from the _LocalFileSystemOperations_ class to the newly created system object.
+* Change all the test methods (building blocks), to be simple java methods. 
+* Copy the test class _LocalFileSystemOperations_ in the test project to a new test class in the same project. You can call the new file 
