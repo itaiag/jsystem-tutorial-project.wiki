@@ -1,4 +1,4 @@
-# JSystem Tutorial
+# JSystem Tutorial 1
 This tutorial is intended for people that wants to learn how to use the JSystem framework for creating function system tests.
 
 Each branch in the repository is a solution for one of the above exercises:
@@ -36,5 +36,34 @@ Creating infrastructure and test projects using the JSystem Maven archetype cata
 
 * Create a class in the infrastructure project with name _LocalFileSystem_. The class should inherit from _SystemObjectImpl_ class in order for it to be a system object
 * Copy all the building blocks from the _LocalFileSystemOperations_ class to the newly created system object.
-* Change all the test methods (building blocks), to be simple java methods. 
-* Copy the test class _LocalFileSystemOperations_ in the test project to a new test class in the same project. You can call the new file 
+* Change all the test methods (building blocks), to be a simple java methods. 
+* We want the repository folder to be configured from JSystem configuration file (SUT file). In the system object, create a field from type _String_ and name _repositoryFolder_. Add getter and setter methods to the field.
+
+```java
+	private String repositoryFolder;
+	
+
+	public String getRepositoryFolder() {
+		return repositoryFolder;
+	}
+
+	public void setRepositoryFolder(String repositoryFolder) {
+		this.repositoryFolder = repositoryFolder;
+	}
+```
+ 
+* Copy the test class _LocalFileSystemOperations_ in the test project to a new test class in the same project. You can call the new file _LocalFileSystemOperationsAdvanced_
+* Request to use the newly created system object from the your new test class
+
+```java
+	private LocalFileSystem fileSystem;
+
+	@Before
+	public void setUp() throws Exception {
+		fileSystem = (LocalFileSystem) system.getSystemObject("fileSystem");
+	}
+
+```
+* Build your projects and open JSystem. From JSystem, open the SUT editor and create a new sut file with name _localFileSystem_.
+* 
+
