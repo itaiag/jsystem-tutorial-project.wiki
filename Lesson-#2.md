@@ -36,4 +36,28 @@ public class BuildingBlocksExamples extends SystemTestCase4 {
 	}
 }
 ```
-For this purpose we have the JSystem annotations. With the annotation we can change the way the building block is presented in the JSystem UI.
+For this purpose we have the JSystem annotations *@TestProperties*. With the annotation we can change the way the building block is presented in the JSystem UI.
+
+For example, we can filter the parameters and tell JSystem to show only specific parameters for a specific test.
+In the previous example we can do
+
+```java
+	@Test
+	@TestProperties(paramsInclude = {"number"})
+	public void guessANumber() {
+		report.report("You guessed: " + number);
+	}
+````
+This way, we will see only the parameters that are relevant to this specific building block.
+
+We can also use the *@TestProperties* annotation for setting a more friendly and informative name for the building block. We can set a name using the *@TestProperties* annotation name element
+
+```java
+	@Test
+	@TestProperties(name = "Guessing the number '${number}'",paramsInclude = {"number"})
+	public void guessANumber() {
+		report.report("You guessed: " + number);
+	}
+````
+
+
