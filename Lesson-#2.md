@@ -50,7 +50,7 @@ In the previous example we can do
 ````
 This way, we will see only the parameters that are relevant to this specific building block.
 
-We can also use the *@TestProperties* annotation for setting a more friendly and informative name for the building block. We can set a name using the *@TestProperties* annotation name element
+We can also use the *@TestProperties* annotation for setting a more friendly and informative name to the building block. We can set a name using the *@TestProperties* annotation name element
 
 ```java
 	@Test
@@ -59,5 +59,7 @@ We can also use the *@TestProperties* annotation for setting a more friendly and
 		report.report("You guessed: " + number);
 	}
 ````
+Let's try out this and a few other cool JSystem features
+
 
 
